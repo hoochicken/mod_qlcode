@@ -1,97 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension
-	type="module"
-	version="2.1.1"
-	client="site"
-	method="upgrade">
-  <name>qlcode</name>
-  <author>Mareike Riegel</author>
-  <creationDate>2025-02-07</creationDate>
-  <copyright>ql.de</copyright>
-  <license>http://www.gnu.org/copyleft/gpl.html GNU/GPL</license>
-  <authorEmail>info@ql.de</authorEmail>
-  <authorUrl>ql.de</authorUrl>
-  <version>2.2.0</version>
-	<updateservers>
-		<server type="extension" priority="1" name="qlcontent - Updates">https://raw.githubusercontent.com/hoochicken/mod_qlcode/master/_jupdate/mod_qlcode.xml</server>
-	</updateservers>
-	<description>MOD_QLCODE_XMLDESCRIPTION</description>
-	<files>
-		<filename module="mod_qlcode">mod_qlcode.php</filename>
-		<folder>tmpl</folder>
-		<folder>language</folder>
-		<folder>_jupdate</folder>
-		<filename>index.html</filename>
-    	<filename>helper.php</filename>
-    	<filename>mod_qlcode.xml</filename>
-	</files>
-	<languages>
-		<language tag="en-GB">language/en-GB/en-GB.mod_qlcode.ini</language>
-		<language tag="en-GB">language/en-GB/en-GB.mod_qlcode.sys.ini</language>
-	</languages>
-	<config>
-		<fields name="params">
-			<fieldset name="basic">
-				<field name="code" filter="raw" type="textarea" default="" label="MOD_QLCODE_CODE_LABEL" cols="60" rows="20" description="MOD_QLCODE_CODE_DESC" />
-				<field name="php" type="radio" class="btn-group" default="1" label="MOD_QLCODE_PHP_LABEL" description="MOD_QLCODE_PHP_DESC">
+<extension type="module" client="site" method="upgrade">
+    <name>MOD_QLCODE_XMLLABEL</name>
+    <author>Mareike Riegel</author>
+    <creationDate>2026-11-21</creationDate>
+    <copyright>Copyright (C) 2026 ql.de All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <authorEmail>info@ql.de</authorEmail>
+    <authorUrl>https://ql.de</authorUrl>
+    <version>3.0.0</version>
+    <description>MOD_QLCODE_XMLDESCRIPTION</description>
+    <namespace path="src">Hoochicken\Module\Qlcode</namespace>
+    <files>
+        <folder module="mod_qlcode">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <folder>language</folder>
+    </files>
+    <languages>
+        <language tag="en-GB">language/en-GB/mod_qlcode.ini</language>
+        <language tag="en-GB">language/en-GB/mod_qlcode.sys.ini</language>
+        <language tag="de-DE">language/de-DE/mod_qlcode.ini</language>
+        <language tag="de-DE">language/de-DE/mod_qlcode.sys.ini</language>
+    </languages>
+    <updateservers>
+        <server type="extension" priority="1" name="qlcode - Updates">https://raw.githubusercontent.com/hoochicken/mod_qlcode/master/_jupdate/mod_qlcode.xml</server>
+    </updateservers>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="code" type="textarea" filter="raw" default="" label="MOD_QLCODE_CODE_LABEL" description="MOD_QLCODE_CODE_DESC" cols="60" rows="20"/>
+                <field name="php" type="radio" class="btn-group" default="1" label="MOD_QLCODE_PHP_LABEL" description="MOD_QLCODE_PHP_DESC">
                     <option value="1">JYES</option>
                     <option value="0">JNO</option>
-				</field>
-                <field name="clean" type="list" default="0" label="MOD_QLCODE_CLEAN_LABEL" description="MOD_QLCODE_CLEAN_DESC">
+                </field>
+                <field name="clean" type="list" default="0" label="MOD_QLCODE_CLEAN_LABEL" description="MOD_QLCODE_CLEAN_DESC" validate="options">
                     <option value="0">JNO</option>
                     <option value="1">MOD_QLCODE_JS</option>
                     <option value="2">MOD_QLCODE_CSS</option>
                     <option value="3">JALL</option>
                 </field>
             </fieldset>
-			<fieldset
-				name="TAB_RARELY">
-                <field name="codeParams" filter="raw" type="textarea" default="" label="MOD_QLCODE_PARAMS_LABEL" cols="60" rows="5" description="MOD_QLCODE_PARAMS_DESC" />
+            <fieldset name="TAB_RARELY">
+                <field name="codeParams" type="textarea" filter="raw" default="" label="MOD_QLCODE_PARAMS_LABEL" description="MOD_QLCODE_PARAMS_DESC" cols="60" rows="5"/>
                 <field name="codeReplaceQuotes" type="radio" class="btn-group" default="1" label="MOD_QLCODE_REPLACE_LABEL" description="MOD_QLCODE_REPLACE_DESC">
                     <option value="1">JYES</option>
                     <option value="0">JNO</option>
                 </field>
             </fieldset>
-			<fieldset
-				name="advanced">
-				<field
-					name="layout"
-					type="modulelayout"
-					label="JFIELD_ALT_LAYOUT_LABEL"
-					description="JFIELD_ALT_MODULE_LAYOUT_DESC" />
-
-				<field
-					name="moduleclass_sfx"
-					type="text"
-					label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL"
-					description="COM_MODULES_FIELD_MODULECLASS_SFX_DESC" />
-
-				<field
-					name="cache"
-					type="list"
-					default="1"
-					label="COM_MODULES_FIELD_CACHING_LABEL"
-					description="COM_MODULES_FIELD_CACHING_DESC">
-					<option
-						value="1">JGLOBAL_USE_GLOBAL</option>
-					<option
-						value="0">COM_MODULES_FIELD_VALUE_NOCACHING</option>
-				</field>
-
-				<field
-					name="cache_time"
-					type="text"
-					default="900"
-					label="COM_MODULES_FIELD_CACHE_TIME_LABEL"
-					description="COM_MODULES_FIELD_CACHE_TIME_DESC" />
-				<field
-					name="cachemode"
-					type="hidden"
-					default="static">
-					<option
-						value="static"></option>
-				</field>
-			</fieldset>
-		</fields>
-	</config>
+            <fieldset name="advanced">
+                <field name="layout" type="modulelayout" label="JFIELD_ALT_LAYOUT_LABEL" class="form-select" validate="moduleLayout"/>
+                <field name="moduleclass_sfx" type="textarea" label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL" rows="3" validate="CssIdentifier"/>
+                <!-- PHP output is usually dynamic: no caching by default -->
+                <field name="cache" type="list" default="0" label="COM_MODULES_FIELD_CACHING_LABEL" filter="integer" validate="options">
+                    <option value="1">JGLOBAL_USE_GLOBAL</option>
+                    <option value="0">COM_MODULES_FIELD_VALUE_NOCACHING</option>
+                </field>
+                <field name="cache_time" type="number" default="900" label="COM_MODULES_FIELD_CACHE_TIME_LABEL" filter="integer"/>
+                <field name="cachemode" type="hidden" default="static">
+                    <option value="static"></option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
 </extension>

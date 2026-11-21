@@ -1,5 +1,26 @@
 {
+    "name": "hoochicken/mod_qlcode",
+    "description": "Joomla module inserting HTML, JavaScript, CSS and PHP",
+    "type": "joomla-module",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.1"
+    },
     "require-dev": {
-        "composer-phar/php-cs-fixer": "^3.51"
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Hoochicken\\Module\\Qlcode\\Site\\": "src/",
+            "Hoochicken\\Module\\Qlcode\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "cs": "php-cs-fixer fix --dry-run --diff"
+    },
+    "config": {
+        "sort-packages": true
     }
 }

@@ -2,12 +2,12 @@
 <extension type="module" client="site" method="upgrade">
     <name>MOD_QLCODE_XMLLABEL</name>
     <author>Mareike Riegel</author>
-    <creationDate>2026-11-21</creationDate>
+    <creationDate>2026-11-29</creationDate>
     <copyright>Copyright (C) 2026 ql.de All rights reserved.</copyright>
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
     <authorEmail>info@ql.de</authorEmail>
     <authorUrl>https://ql.de</authorUrl>
-    <version>3.0.0</version>
+    <version>3.0.1</version>
     <description>MOD_QLCODE_XMLDESCRIPTION</description>
     <namespace path="src">Hoochicken\Module\Qlcode</namespace>
     <files>
@@ -23,7 +23,7 @@
         <language tag="de-DE">language/de-DE/mod_qlcode.sys.ini</language>
     </languages>
     <updateservers>
-        <server type="extension" priority="1" name="qlcode - Updates">https://raw.githubusercontent.com/hoochicken/mod_qlcode/master/_jupdate/mod_qlcode.xml</server>
+        <server type="extension" priority="1" name="qlcode - Updates">https://raw.githubusercontent.com/hoochicken/mod_qlcode/main/_jupdate/mod_qlcode.xml</server>
     </updateservers>
     <config>
         <fields name="params">

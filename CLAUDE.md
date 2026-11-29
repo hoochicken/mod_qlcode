@@ -35,6 +35,11 @@ docker.exe exec -e XDEBUG_MODE=off -w /var/www/html/modules/mod_qlcode webserver
 - `Package/PackageTest`: manifest ↔ files, version = `_jupdate` (Joomla `(5|6)\..*`), language keys,
   caching default, legacy files gone, PHP lint.
 
+## Changes in 3.0.1
+
+Update server fixed: the manifest pointed to branch `master` (the repo has only `main`), and `_jupdate`
+used `<element>qlcode</element>` instead of `mod_qlcode` – Joomla never offered an update.
+
 ## Changes in 3.0.0 (vs. 2.x)
 
 Legacy `mod_qlcode.php`/`helper.php` replaced. Fixed: "Clean code → JavaScript/CSS" returned an empty
